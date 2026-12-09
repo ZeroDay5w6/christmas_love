@@ -1,0 +1,548 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Наш Новый год</title>
+<meta name="claude:search" content="Новогодний календарь на каждый день с 9 декабря по 9 января: идеи для уютных вечеров и выходных вдвоём, от украшения ёлки до пряничного дома. Тёмно-синее ночное небо с луной, золотые огни и карточки в виде пряников. Можно отмечать выполненные дела, есть обратный отсчёт до Нового года.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Pacifico&display=swap">
+<style>
+  /* Layout: night-sky hero with bubble-letter title over a snowy village strip; below it today's card, filter chips and a two-column timeline of gingerbread-cookie day cards grouped by month. */
+  :root {
+    --sky-1: #050826;
+    --sky-2: #0b1550;
+    --sky-3: #0a1244;
+    --card: rgba(13, 24, 82, 0.74);
+    --card-line: rgba(255, 214, 128, 0.22);
+    --ink: #eef3ff;
+    --ink-soft: #dbe4ff;
+    --ink-dim: #a9b8ea;
+    --gold: #ffc65a;
+    --lamp: #ffa83a;
+    --red: #e8414f;
+    --pink: #ff8fb8;
+    --cookie: #d9964f;
+    --cookie-dark: #a8682e;
+    --icing: #fff6ea;
+    --font-body: "Nunito", "Trebuchet MS", system-ui, sans-serif;
+    --font-script: "Pacifico", "Segoe Script", cursive;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding-block: 0 3rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    background-color: var(--sky-1);
+    background-image: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 40%, var(--sky-3) 100%);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .page { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; }
+
+  /* Bubble letters, like iced cookie lettering */
+  .bubble {
+    position: relative; display: block; isolation: isolate;
+    font-weight: 900; text-transform: uppercase; line-height: 1.05; letter-spacing: 0.02em;
+    white-space: nowrap; text-align: center;
+  }
+  .bubble::before, .bubble::after {
+    content: attr(data-t); content: attr(data-t) / "";
+    position: absolute; left: 0; top: 0; width: 100%; text-align: center; paint-order: stroke fill;
+  }
+  .bubble::before {
+    z-index: -2; color: var(--cookie); -webkit-text-stroke: 0.26em var(--cookie);
+    text-shadow: 0 0 0.7em rgba(255, 190, 90, 0.55);
+  }
+  .bubble::after { z-index: -1; color: var(--icing); -webkit-text-stroke: 0.13em var(--icing); }
+  .bubble.red { color: var(--red); }
+  .bubble.rose { color: #ff7fae; }
+
+  /* Hero */
+  .hero { position: relative; text-align: center; padding-top: 7rem; }
+  .moon { position: absolute; top: 0.25rem; right: -0.5rem; width: min(52vw, 230px); height: auto; pointer-events: none; }
+  .title { margin: 0; display: grid; gap: 0.6rem; justify-items: center; }
+  .title .l1 { font-size: clamp(3rem, 15vw, 6.2rem); }
+  .title .l2 { font-size: clamp(2.2rem, 11vw, 4.8rem); }
+  .script { font-family: var(--font-script); color: var(--gold); font-size: clamp(1.1rem, 4.4vw, 1.6rem); margin: 1.6rem 0 0.4rem; text-shadow: 0 0 18px rgba(255, 168, 58, 0.5); }
+  .lede { margin: 0 auto; max-width: 34rem; color: var(--ink-soft); font-weight: 600; text-wrap: balance; }
+  .stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin: 1.3rem 0 0.8rem; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.5rem 1rem; border-radius: 999px;
+    background: rgba(255, 168, 58, 0.12); border: 1px solid rgba(255, 198, 90, 0.4);
+    color: var(--gold); font-weight: 800; font-size: 0.95rem; font-variant-numeric: tabular-nums;
+  }
+  .bar { width: 110px; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--pink), var(--gold)); border-radius: 99px; transition: width 0.4s ease; }
+  .note { margin: 0 auto; max-width: 36rem; font-size: 0.85rem; color: var(--ink-dim); }
+  .village { display: block; width: 100%; max-width: 900px; height: auto; margin: 1.4rem auto 0; }
+  .tw { animation: tw 2.6s ease-in-out infinite; }
+  @keyframes tw { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  /* Sections */
+  section { margin-top: 2.4rem; }
+  h2 { font-family: var(--font-script); font-weight: 400; font-size: clamp(1.5rem, 6vw, 2.1rem); color: var(--gold); margin: 0 0 1rem; text-shadow: 0 0 18px rgba(255, 168, 58, 0.4); }
+  .month { margin: 2rem 0 0.9rem; font-size: 1.05rem; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pink); }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.4rem; }
+  .chip {
+    font: inherit; font-weight: 800; font-size: 0.92rem; padding: 0.5rem 1rem; border-radius: 999px; cursor: pointer;
+    border: 1.5px solid rgba(255, 214, 128, 0.4); background: transparent; color: var(--ink);
+  }
+  .chip[aria-pressed="true"] { background: var(--gold); color: #2a1700; border-color: var(--gold); }
+  .chip:hover { border-color: var(--gold); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 1rem; }
+
+  /* Day cards */
+  .card {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: start;
+    padding: 1.1rem; border-radius: 22px; background: var(--card); border: 1px solid var(--card-line);
+  }
+  .cookie {
+    width: 64px; height: 64px; border-radius: 50%; display: grid; place-content: center; text-align: center;
+    background: radial-gradient(circle at 35% 30%, #f4c48a, var(--cookie) 55%, var(--cookie-dark));
+    outline: 2px dashed rgba(255, 246, 234, 0.9); outline-offset: -6px; color: #45230e;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); font-variant-numeric: tabular-nums;
+  }
+  .dn { font-weight: 900; font-size: 1.45rem; line-height: 1; }
+  .dm { font-weight: 800; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .body { min-width: 0; }
+  .meta { margin: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 0.6rem; align-items: center; font-size: 0.82rem; color: var(--ink-dim); font-weight: 700; }
+  .kind { padding: 0.1rem 0.55rem; border-radius: 99px; font-weight: 800; }
+  .k-work { background: rgba(120, 150, 255, 0.18); color: #bcd0ff; }
+  .k-off { background: rgba(255, 198, 90, 0.18); color: var(--gold); }
+  .badge { padding: 0.1rem 0.55rem; border-radius: 99px; background: var(--pink); color: #3a0d22; font-weight: 900; }
+  .card h4 { margin: 0.25rem 0 0.35rem; font-size: 1.2rem; line-height: 1.25; font-weight: 800; text-wrap: balance; }
+  .txt { margin: 0; color: var(--ink-soft); }
+  .when { margin: 0.55rem 0 0; color: var(--gold); font-weight: 800; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+  .tick {
+    margin-top: 0.8rem; display: inline-flex; align-items: center; gap: 0.5rem; font: inherit; font-weight: 800; font-size: 0.9rem;
+    padding: 0.45rem 0.95rem 0.45rem 0.75rem; border-radius: 99px; cursor: pointer;
+    border: 1.5px solid rgba(255, 143, 184, 0.6); background: transparent; color: var(--pink);
+  }
+  .tick svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+  .tick[aria-pressed="true"] { background: var(--pink); color: #3a0d22; border-color: var(--pink); }
+  .tick[aria-pressed="true"] svg { fill: currentColor; }
+  .card.special { border-color: rgba(255, 198, 90, 0.75); box-shadow: 0 0 28px rgba(255, 168, 58, 0.25); }
+  .card.done { opacity: 0.7; }
+  .card.done h4 { text-decoration: line-through; text-decoration-color: rgba(255, 143, 184, 0.85); text-decoration-thickness: 2px; }
+  .card.today { background: linear-gradient(135deg, rgba(255, 168, 58, 0.22), rgba(13, 24, 82, 0.9) 60%); border: 1.5px solid var(--gold); box-shadow: 0 0 44px rgba(255, 168, 58, 0.3); }
+  .card.big { padding: 1.4rem; gap: 1.2rem; }
+  .card.big .cookie { width: 84px; height: 84px; outline-offset: -8px; }
+  .card.big .dn { font-size: 1.95rem; }
+  .card.big h4 { font-size: clamp(1.4rem, 5vw, 1.8rem); }
+  .card.big .txt { font-size: 1.05rem; }
+  .card.heart { align-items: center; }
+  .bigheart { display: block; margin-top: 0.3rem; }
+  .bigheart svg { width: 64px; height: 64px; fill: var(--pink); stroke: var(--icing); stroke-width: 1.4; filter: drop-shadow(0 0 12px rgba(255, 143, 184, 0.55)); }
+  .empty { margin: 0; padding: 1.2rem; border-radius: 22px; background: var(--card); border: 1px dashed var(--card-line); color: var(--ink-soft); }
+
+  /* Footer */
+  footer { margin-top: 3.5rem; text-align: center; }
+  .pair { width: min(100%, 300px); height: auto; display: block; margin: 0 auto 1rem; }
+  footer .bubble { font-size: clamp(2rem, 9vw, 3.4rem); margin-bottom: 0.5rem; }
+  footer p { margin: 0.8rem 0 0; color: var(--ink-dim); font-size: 0.9rem; }
+
+  :focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+  @media (min-width: 760px) {
+    .hero { padding-top: 2.5rem; }
+    .moon { right: 0; width: 260px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tw { animation: none; }
+    .bar i { transition: none; }
+  }
+</style>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<div class="page">
+  <header class="hero">
+    <svg class="moon" viewBox="0 0 300 200" aria-hidden="true">
+      <defs>
+        <radialGradient id="mg" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#d6e3ff"/><stop offset="1" stop-color="#9db6f5"/></radialGradient>
+        <radialGradient id="mglow"><stop offset="0.5" stop-color="#8fb0ff" stop-opacity="0.55"/><stop offset="1" stop-color="#8fb0ff" stop-opacity="0"/></radialGradient>
+        <g id="deer" fill="#120b2e" stroke="#120b2e" stroke-width="2" stroke-linecap="round">
+          <ellipse cx="0" cy="0" rx="11" ry="5" stroke="none"/>
+          <path d="M8 -2 L14 -9" fill="none"/>
+          <circle cx="15" cy="-10" r="3.5" stroke="none"/>
+          <path d="M15 -13 L13 -19 M14 -16 L11 -17 M16 -13 L19 -19 M18 -16 L21 -16" fill="none" stroke-width="1.4"/>
+          <path d="M-8 4 L-11 13 M-4 5 L-5 13 M5 5 L7 13 M9 4 L13 11" fill="none"/>
+        </g>
+      </defs>
+      <circle cx="200" cy="100" r="98" fill="url(#mglow)"/>
+      <circle cx="200" cy="100" r="68" fill="url(#mg)"/>
+      <g fill="#9db6f5" opacity="0.35"><circle cx="178" cy="82" r="10"/><circle cx="222" cy="122" r="14"/><circle cx="208" cy="68" r="6"/><circle cx="176" cy="124" r="7"/></g>
+      <g fill="#ffd77a">
+        <circle cx="140" cy="112" r="2.6"/><circle cx="130" cy="116" r="2.3" opacity="0.95"/><circle cx="121" cy="119" r="2.5" opacity="0.9"/><circle cx="112" cy="121" r="1.8" opacity="0.85"/>
+        <circle cx="103" cy="124" r="2.2" opacity="0.8"/><circle cx="95" cy="125" r="1.5" opacity="0.7"/><circle cx="86" cy="128" r="1.9" opacity="0.6"/><circle cx="78" cy="129" r="1.3" opacity="0.5"/>
+        <circle cx="70" cy="131" r="1.6" opacity="0.4"/><circle cx="62" cy="132" r="1.1" opacity="0.3"/><circle cx="54" cy="134" r="1.3" opacity="0.2"/>
+      </g>
+      <g fill="#120b2e" stroke="#120b2e" stroke-linecap="round">
+        <path d="M150 104 h30 q0 12 -10 14 h-14 q-6 0 -6 -6z" stroke="none"/>
+        <path d="M144 123 h38 q6 0 6 -5" fill="none" stroke-width="2.4"/>
+        <circle cx="160" cy="97" r="5.5" stroke="none"/>
+        <path d="M180 106 L194 99 M206 95 L218 91 M230 87 L240 84" fill="none" stroke-width="1"/>
+        <use href="#deer" x="200" y="98"/><use href="#deer" x="224" y="90"/><use href="#deer" x="248" y="82"/>
+      </g>
+    </svg>
+
+    <h1 class="title" aria-label="Наш Новый год">
+      <span class="bubble red l1" data-t="Наш" aria-hidden="true">Наш</span>
+      <span class="bubble rose l2" data-t="Новый год" aria-hidden="true">Новый год</span>
+    </h1>
+    <p class="script">на каждый день, для нас двоих</p>
+    <p class="lede">32 дня с 9 декабря по 9 января. На каждый день своё занятие, чтобы праздник длился весь месяц.</p>
+
+    <div class="stats">
+      <span class="pill" id="countdown">До Нового года</span>
+      <span class="pill"><span id="doneText">Сделали 0 из 32</span><span class="bar" aria-hidden="true"><i id="barFill"></i></span></span>
+    </div>
+    <p class="note">Будни: только вечер после 18:00. Выходные и праздничные дни 1–8 января: можно с самого утра.</p>
+
+    <svg class="village" viewBox="0 0 900 360" role="img" aria-label="Заснеженная улица с наряженной ёлкой и тёплыми окнами домов">
+      <defs>
+        <linearGradient id="snowg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3ecff"/><stop offset="1" stop-color="#7f95dc"/></linearGradient>
+        <linearGradient id="treeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c6e49"/><stop offset="1" stop-color="#0c3a2b"/></linearGradient>
+        <radialGradient id="warm"><stop offset="0" stop-color="#ffb347" stop-opacity="0.55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g fill="#0b2a3d">
+        <path d="M440 302 L458 240 L476 302Z"/><path d="M486 302 L508 224 L530 302Z"/><path d="M846 302 L868 236 L890 302Z"/><path d="M8 302 L28 246 L48 302Z"/>
+      </g>
+      <g>
+        <rect x="482" y="252" width="92" height="50" fill="#3c2a30"/>
+        <polygon points="470,254 528,212 586,254" fill="#e8f0ff" stroke="#b7c6ee" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="500" y="270" width="20" height="20" fill="#ffb347"/><rect x="536" y="270" width="20" height="20" fill="#ffb347"/>
+      </g>
+      <g>
+        <rect x="610" y="226" width="140" height="76" fill="#4a2f2a"/>
+        <rect x="724" y="178" width="18" height="40" fill="#3a2420"/><rect x="720" y="172" width="26" height="9" rx="3" fill="#e8f0ff"/>
+        <path d="M733 164 q-8 -14 2 -26 q10 -12 0 -26" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="7" stroke-linecap="round"/>
+        <polygon points="596,230 680,174 764,230" fill="#e8f0ff" stroke="#b7c6ee" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="628" y="246" width="28" height="30" fill="#ffb347"/><rect x="704" y="246" width="28" height="30" fill="#ffb347"/>
+        <path d="M642 246v30M628 261h28M718 246v30M704 261h28" stroke="#4a2f2a" stroke-width="2.5"/>
+        <rect x="668" y="256" width="24" height="46" rx="3" fill="#ffa83a"/>
+      </g>
+      <path d="M0 300 C150 280 300 292 450 296 C600 300 760 280 900 290 V360 H0Z" fill="url(#snowg)"/>
+      <ellipse cx="690" cy="304" rx="170" ry="22" fill="url(#warm)"/>
+      <ellipse cx="530" cy="306" rx="90" ry="12" fill="url(#warm)" opacity="0.6"/>
+      <ellipse cx="250" cy="306" rx="200" ry="16" fill="url(#warm)" opacity="0.55"/>
+      <ellipse cx="62" cy="302" rx="70" ry="10" fill="url(#warm)" opacity="0.7"/>
+      <g>
+        <rect x="58" y="212" width="5" height="90" fill="#0a0f2e"/>
+        <circle cx="60" cy="198" r="52" fill="url(#warm)"/>
+        <rect x="48" y="186" width="25" height="30" rx="3" fill="#ffb347"/>
+        <polygon points="44,187 60.5,172 77,187" fill="#0a0f2e"/>
+      </g>
+      <g>
+        <polygon points="250,200 150,298 350,298" fill="url(#treeg)"/>
+        <polygon points="250,130 172,232 328,232" fill="url(#treeg)"/>
+        <polygon points="250,80 190,172 310,172" fill="url(#treeg)"/>
+        <polygon points="250,38 205,116 295,116" fill="url(#treeg)"/>
+        <g fill="#eef4ff" opacity="0.92">
+          <polygon points="250,38 233,68 267,68"/><polygon points="250,80 230,112 270,112"/>
+          <polygon points="250,130 226,166 274,166"/><polygon points="250,200 222,244 278,244"/>
+        </g>
+        <circle cx="250" cy="34" r="38" fill="url(#warm)"/>
+        <polygon points="250,14 255,28 270,28 258,37 262,52 250,43 238,52 242,37 230,28 245,28" fill="#ffc65a" stroke="#fff1c4" stroke-width="1.5" stroke-linejoin="round"/>
+        <g id="lights"></g>
+      </g>
+      <g>
+        <rect x="204" y="280" width="36" height="24" rx="2" fill="#c93a3f"/><rect x="219" y="280" width="6" height="24" fill="#ffd77a"/>
+        <rect x="262" y="286" width="30" height="18" rx="2" fill="#e8a33a"/><rect x="274" y="286" width="6" height="18" fill="#e8414f"/>
+        <rect x="300" y="278" width="28" height="26" rx="2" fill="#d85a8a"/><rect x="311" y="278" width="6" height="26" fill="#fff1c4"/>
+      </g>
+      <g id="roofLights"></g>
+    </svg>
+  </header>
+
+  <section aria-labelledby="todayH">
+    <h2 id="todayH">Сегодня</h2>
+    <div id="today"></div>
+  </section>
+
+  <section aria-labelledby="calH">
+    <h2 id="calH">Весь календарь</h2>
+    <div class="chips" role="group" aria-label="Фильтр дней">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">Все дни</button>
+      <button class="chip" type="button" data-f="dec" aria-pressed="false">Декабрь</button>
+      <button class="chip" type="button" data-f="jan" aria-pressed="false">Январь</button>
+      <button class="chip" type="button" data-f="todo" aria-pressed="false">Не сделано</button>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <footer>
+    <svg class="pair" viewBox="0 0 340 230" role="img" aria-label="Два пряничных человечка держат розовое сердце">
+      <g>
+        <ellipse cx="82" cy="198" rx="17" ry="12" fill="#d9964f"/><ellipse cx="114" cy="198" rx="17" ry="12" fill="#d9964f"/>
+        <rect x="62" y="118" width="68" height="78" rx="30" fill="#d9964f"/>
+        <path d="M66 126 q30 14 60 0 v14 q-30 14 -60 0z" fill="#e8414f"/>
+        <circle cx="96" cy="76" r="54" fill="#e0a05a"/>
+        <ellipse cx="78" cy="48" rx="26" ry="14" fill="#f0bd80" opacity="0.5"/>
+        <path d="M78 32 q6 -10 12 0 t12 0 t12 0" stroke="#fff6ea" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <circle cx="76" cy="76" r="9" fill="#fff"/><circle cx="78" cy="78" r="5.5" fill="#2a160b"/>
+        <circle cx="112" cy="74" r="9" fill="#fff"/><circle cx="114" cy="76" r="5.5" fill="#2a160b"/>
+        <path d="M64 62 l14 -4 M108 58 l14 4" stroke="#7a4420" stroke-width="3.5" stroke-linecap="round"/>
+        <ellipse cx="62" cy="94" rx="9" ry="6" fill="#ff8fb8" opacity="0.85"/><ellipse cx="128" cy="92" rx="9" ry="6" fill="#ff8fb8" opacity="0.85"/>
+        <path d="M84 96 q12 14 24 0 q-12 -3 -24 0z" fill="#d6455d"/>
+      </g>
+      <g>
+        <ellipse cx="226" cy="200" rx="17" ry="12" fill="#d9964f"/><ellipse cx="262" cy="200" rx="17" ry="12" fill="#d9964f"/>
+        <rect x="214" y="122" width="72" height="76" rx="30" fill="#d9964f"/>
+        <path d="M214 182 q6 9 12 0 t12 0 t12 0 t12 0 t12 0 t12 0" stroke="#fff6ea" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="250" cy="82" r="52" fill="#e0a05a"/>
+        <ellipse cx="232" cy="54" rx="26" ry="14" fill="#f0bd80" opacity="0.5"/>
+        <path d="M226 44 q8 -10 16 0 t16 0 t16 0" stroke="#fff6ea" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M286 40 l-22 -14 v28z M286 40 l22 -14 v28z" fill="#e8414f"/><circle cx="286" cy="40" r="5.5" fill="#c92f3d"/>
+        <path d="M226 80 q8 -11 16 0 M258 80 q8 -11 16 0" stroke="#2a160b" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <ellipse cx="218" cy="98" rx="9" ry="6" fill="#ff8fb8" opacity="0.85"/><ellipse cx="282" cy="98" rx="9" ry="6" fill="#ff8fb8" opacity="0.85"/>
+        <path d="M238 98 q12 14 24 0 q-12 -3 -24 0z" fill="#d6455d"/>
+      </g>
+      <path d="M172 210 C128 180 128 138 156 138 C166 138 172 146 172 152 C172 146 178 138 188 138 C216 138 216 180 172 210z" fill="#ff8fb8" stroke="#fff6ea" stroke-width="5" stroke-linejoin="round"/>
+      <g fill="#fff6ea"><circle cx="152" cy="156" r="2.4"/><circle cx="166" cy="170" r="2.4"/><circle cx="182" cy="158" r="2.4"/><circle cx="194" cy="174" r="2.4"/><circle cx="174" cy="190" r="2.4"/></g>
+      <ellipse cx="136" cy="170" rx="17" ry="11" fill="#d9964f"/><ellipse cx="208" cy="170" rx="17" ry="11" fill="#d9964f"/>
+    </svg>
+    <span class="bubble rose" data-t="Люблю тебя" aria-hidden="true">Люблю тебя</span>
+    <p>Календарь сохраняет отметки только в этом браузере.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var DAYS = [
+    ['2026-12-09', 'Общий плейлист', 'Каждый добавляет по 10 песен: новогодние и просто тёплые. Этот плейлист будет играть всё время, пока вы украшаете дом.', '20:00–21:30'],
+    ['2026-12-10', 'Сериал на вечер', 'Выберите уютный зимний сериал и посмотрите две серии. Плед, чай, мандарины. Продолжите его 8 января.', '19:00–22:00'],
+    ['2026-12-11', 'Суши-пятница', 'Закажите суши или соберите роллы вместе. Хорошее начало выходных после рабочей недели.', '19:00–21:30'],
+    ['2026-12-12', '', '', '', '', true],
+    ['2026-12-13', 'Бумажные украшения и плакаты', 'Режем снежинки и звёзды из бумаги, клеим их на стены и развешиваем новогодние плакаты. Добавьте огоньки на окна, чтобы к вечеру комната выглядела как открытка.', '12:00–18:00'],
+    ['2026-12-14', 'Снимаем скетч', 'Придумайте сценку на одну-две минуты: роли, реплики, пара дублей. Снимите на телефон и смонтируйте.', '19:00–22:00'],
+    ['2026-12-15', 'Новогодний горячий шоколад', 'Тёмный шоколад, молоко, щепотка корицы и маршмеллоу сверху. Пейте под общий плейлист.', '19:00–20:30'],
+    ['2026-12-16', 'Лепим фигурки к Новому году', 'Снеговики, олени, ёлочки и всё, что придумаете сами. Потом поставите их на полку или под ёлку.', '19:00–22:00'],
+    ['2026-12-17', 'Раскрашиваем фигурки', 'Закрашиваем вчерашние фигурки, добавляем глазки, шарфы и блёстки. Спокойный вечер с музыкой.', '19:00–21:30'],
+    ['2026-12-18', 'Прогулка по новогоднему городу', 'Пятничный вечер: огни, ёлка на площади, горячий напиток в термосе. Оденьтесь теплее, чем кажется нужным.', '19:00–21:30'],
+    ['2026-12-19', 'Наряжаем ёлку', 'Достаньте игрушки и гирлянду, включите плейлист. Звезду на макушку поставьте в самом конце.', '12:00–18:00'],
+    ['2026-12-20', 'Новогодний танец', 'Выберите песню из плейлиста, разучите 30 секунд движений и снимите видео. Хватит одной удачной записи.', '14:00–19:00'],
+    ['2026-12-21', 'Наша мини-традиция', 'Придумайте одну свою традицию на каждый Новый год: фраза, ужин или маленький ритуал. Запишите её.', '19:00–20:30'],
+    ['2026-12-22', 'Новогодняя игра', 'Выберите уютную игру на ноутбуке, в которую можно играть вдвоём или по очереди.', '19:00–22:00'],
+    ['2026-12-23', 'Киновечер', 'Новогодний фильм, попкорн и свет только от гирлянды.', '19:00–22:00'],
+    ['2026-12-24', 'Рождественский напиток', 'Имбирь, корица и апельсин: имбирный чай, какао со специями или глинтвейн по вашему вкусу.', '19:00–21:00', 'Канун Рождества'],
+    ['2026-12-25', 'Фотосет', 'Ёлка уже стоит. Выключите основной свет, оставьте гирлянду и снимите пару кадров с подарками и пряниками.', '19:00–21:30', 'Католическое Рождество'],
+    ['2026-12-26', 'Пряничный дом', 'Замесите тесто с утра, испеките стены и крышу, склейте глазурью и украсьте. Сборка идёт долго, поэтому лучше начать до обеда.', '11:00–18:00'],
+    ['2026-12-27', 'Желания и карта желаний', 'Запишите желания на следующий год по сферам жизни, затем соберите карту: картинки, подписи, цели. Повесьте её на стену.', '14:00–19:00'],
+    ['2026-12-28', 'Итоги года', 'Вспомните лучшие моменты, поездки и победы. Каждый записывает по десять пунктов, потом вы сравниваете списки.', '19:00–21:30'],
+    ['2026-12-29', 'Привычки и решения за год', 'Разберите, что получилось, а что нет: сон, деньги, учёба, отношения. Одну привычку оставьте, одну смените.', '19:00–21:00'],
+    ['2026-12-30', 'Смотрим наши фото', 'Листаем старые фотографии, выбираем любимые и вспоминаем, где и когда они сделаны. Заодно составьте список продуктов на завтра.', '19:00–21:30'],
+    ['2026-12-31', 'Новогодний стол', 'Продукты лучше купить заранее. После 18:00 готовим основные блюда и накрываем стол к 23:00. Если у вас выходной, начните с утра.', '18:30–23:30', 'Новогодняя ночь'],
+    ['2027-01-01', 'Письмо будущему себе', 'Спокойное утро после праздника: напишите письмо себе на год вперёд, запечатайте его и вскройте 1 января 2028 года.', '12:00–15:00', 'Новый год'],
+    ['2027-01-02', 'Концерт', 'Концерт стоит в календаре. Проверьте время, билеты и дорогу заранее, а после можно зайти за чем-нибудь горячим.', 'По афише'],
+    ['2027-01-03', 'Концерт, второй день', 'Если концерт идёт и сегодня, идите ещё раз. Если нет, оставьте вечер для отдыха и впечатлений.', 'По афише'],
+    ['2027-01-04', 'Фотосессия и обработка в ИИ', 'Днём снимите зимние кадры дома или на улице, вечером обработайте лучшие в ИИ-редакторе. Выберите стиль заранее.', '12:00–19:00'],
+    ['2027-01-05', 'Катаемся', 'Каток, санки или ватрушки: выберите то, что нравится больше. Термос и тёплые варежки обязательны.', '13:00–18:00'],
+    ['2027-01-06', 'Киновечер в сочельник', 'Тёплый добрый фильм в канун Рождества. Выберите кино, которое вы ещё не смотрели вместе.', '19:00–22:00', 'Рождественский сочельник'],
+    ['2027-01-07', 'Чай и разговоры', 'Рождество: весь вечер без телефонов, чайник, плед и разговоры о том, на что обычно не хватает времени.', '18:00–23:00', 'Рождество'],
+    ['2027-01-08', 'Досматриваем сериал', 'Вернитесь к сериалу, который начали 10 декабря, и досмотрите его или хотя бы большую часть.', '15:00–22:00'],
+    ['2027-01-09', 'Блины на прощание', 'Последний день: блины с вареньем, сметаной и шоколадом. Включите общий плейлист и вспомните лучшие моменты месяца.', '11:00–15:00']
+  ];
+  var WD = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
+  var MS = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+  var MN = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+
+  var items = DAYS.map(function (r) {
+    var p = r[0].split('-').map(Number);
+    var dt = new Date(p[0], p[1] - 1, p[2]);
+    var wd = dt.getDay(), kind, label;
+    if (wd === 0 || wd === 6) { kind = 'off'; label = 'Выходной · весь день'; }
+    else if (p[1] === 1 && p[2] <= 8) { kind = 'off'; label = 'Праздничный день'; }
+    else { kind = 'work'; label = 'Будний день · после 18:00'; }
+    return { iso: r[0], y: p[0], m: p[1], d: p[2], title: r[1], text: r[2], time: r[3], badge: r[4] || '', heart: !!r[5], wd: WD[wd], kind: kind, label: label };
+  });
+
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem('ny2026-done') || '{}') || {}; } catch (e) { done = {}; }
+  function save() { try { localStorage.setItem('ny2026-done', JSON.stringify(done)); } catch (e) {} }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function plural(n, a, b, c) { var m = n % 10, h = n % 100; if (m === 1 && h !== 11) return a; if (m >= 2 && m <= 4 && (h < 12 || h > 14)) return b; return c; }
+
+  var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C4 15 3 10 6 7.5c2.2-1.8 5 -0.8 6 1.5 1-2.3 3.8-3.3 6-1.5 3 2.5 2 7.5-6 13.5z" stroke-linejoin="round"/></svg>';
+
+  function cardHTML(it, mode) {
+    if (it.heart) {
+      return '<article class="card heart" data-iso="' + it.iso + '">' +
+        '<div class="cookie" aria-hidden="true"><span class="dn">' + it.d + '</span><span class="dm">' + MS[it.m - 1] + '</span></div>' +
+        '<div class="body"><p class="meta"><span>' + it.wd + ', ' + it.d + ' ' + MN[it.m - 1].toLowerCase().replace(/ь$/, 'я') + '</span></p>' +
+        '<span class="bigheart" role="img" aria-label="Сердечко"><svg viewBox="0 0 24 24"><path d="M12 21C4 15 3 10 6 7.5c2.2-1.8 5-0.8 6 1.5 1-2.3 3.8-3.3 6-1.5 3 2.5 2 7.5-6 13.5z" stroke-linejoin="round"/></svg></span></div></article>';
+    }
+    var cls = 'card' + (it.badge ? ' special' : '') + (done[it.iso] ? ' done' : '') + (mode === 'today' ? ' today big' : '');
+    var on = !!done[it.iso];
+    return '<article class="' + cls + '" data-iso="' + it.iso + '">' +
+      '<div class="cookie" aria-hidden="true"><span class="dn">' + it.d + '</span><span class="dm">' + MS[it.m - 1] + '</span></div>' +
+      '<div class="body">' +
+        '<p class="meta"><span>' + it.wd + ', ' + it.d + ' ' + MN[it.m - 1].toLowerCase().replace(/ь$/, 'я').replace(/т$/, 'та').replace(/й$/, 'я') + '</span><span class="kind ' + (it.kind === 'off' ? 'k-off' : 'k-work') + '">' + it.label + '</span>' + (it.badge ? '<span class="badge">' + it.badge + '</span>' : '') + '</p>' +
+        '<h4>' + it.title + '</h4>' +
+        '<p class="txt">' + it.text + '</p>' +
+        '<p class="when">' + it.time + '</p>' +
+        '<button class="tick" type="button" data-iso="' + it.iso + '" aria-pressed="' + on + '">' + HEART + '<span>' + (on ? 'Сделали' : 'Отметить') + '</span></button>' +
+      '</div></article>';
+  }
+
+  var filter = 'all';
+  function renderList() {
+    var shown = items.filter(function (it) {
+      if (filter === 'dec') return it.m === 12;
+      if (filter === 'jan') return it.m === 1;
+      if (filter === 'todo') return !done[it.iso] && !it.heart;
+      return true;
+    });
+    var out = '', last = 0;
+    shown.forEach(function (it) {
+      if (it.m !== last) {
+        if (last) out += '</div>';
+        out += '<h3 class="month">' + MN[it.m - 1] + (it.y === 2027 ? ' 2027' : '') + '</h3><div class="grid">';
+        last = it.m;
+      }
+      out += cardHTML(it, 'list');
+    });
+    if (last) out += '</div>';
+    if (!shown.length) out = '<p class="empty">Здесь пока пусто. Все дела отмечены, можно праздновать.</p>';
+    document.getElementById('list').innerHTML = out;
+  }
+
+  var now = new Date();
+  var todayISO = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+  function renderToday() {
+    var el = document.getElementById('today');
+    var it = items.filter(function (x) { return x.iso === todayISO; })[0];
+    if (it) { el.innerHTML = cardHTML(it, 'today'); return; }
+    if (todayISO < items[0].iso) el.innerHTML = '<p class="empty">Календарь начнётся 9 декабря. Пока можно выбрать сериал и подготовить плейлист.</p>';
+    else el.innerHTML = '<p class="empty">Праздники закончились. Спасибо за этот месяц, пересмотрите календарь и отметьте всё, что успели.</p>';
+  }
+
+  function stats() {
+    var n = items.filter(function (x) { return done[x.iso]; }).length;
+    var total = items.filter(function (x) { return !x.heart; }).length;
+    document.getElementById('doneText').textContent = 'Сделали ' + n + ' из ' + total;
+    document.getElementById('barFill').style.width = Math.round(n / total * 100) + '%';
+    var t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var ny = new Date(2027, 0, 1);
+    var diff = Math.round((ny - t0) / 864e5);
+    document.getElementById('countdown').textContent = diff > 0 ? 'До Нового года: ' + diff + ' ' + plural(diff, 'день', 'дня', 'дней') : 'С Новым годом!';
+  }
+
+  document.addEventListener('click', function (e) {
+    var chip = e.target.closest('.chip');
+    if (chip) {
+      filter = chip.getAttribute('data-f');
+      document.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      renderList();
+      return;
+    }
+    var tick = e.target.closest('.tick');
+    if (tick) {
+      var iso = tick.getAttribute('data-iso');
+      if (done[iso]) delete done[iso]; else done[iso] = 1;
+      save();
+      var on = !!done[iso];
+      document.querySelectorAll('.card[data-iso="' + iso + '"]').forEach(function (c) {
+        c.classList.toggle('done', on);
+        var b = c.querySelector('.tick');
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.querySelector('span').textContent = on ? 'Сделали' : 'Отметить';
+      });
+      stats();
+      if (filter === 'todo') renderList();
+    }
+  });
+
+  renderToday(); renderList(); stats();
+
+  /* Tree lights, ornaments and roof lights */
+  (function () {
+    var NS = 'http://www.w3.org/2000/svg', seed = 7;
+    function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    function el(name, attrs, parent) { var e = document.createElementNS(NS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+    var cols = ['#ff4d5a', '#ffc65a', '#fff1c4', '#ff8fb8'];
+    var g = document.getElementById('lights'), rg = document.getElementById('roofLights');
+    if (!g || !rg) return;
+    var tiers = [[250, 38, 116, 45], [250, 80, 172, 60], [250, 130, 232, 78], [250, 200, 298, 100]];
+    tiers.forEach(function (t, i) {
+      var n = 9 + i * 4;
+      for (var k = 0; k < n; k++) {
+        var y = t[1] + 14 + rnd() * (t[2] - t[1] - 20);
+        var half = t[3] * (y - t[1]) / (t[2] - t[1]);
+        var x = t[0] + (rnd() * 2 - 1) * (half - 6);
+        var c = cols[Math.floor(rnd() * cols.length)];
+        el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 6, fill: c, opacity: 0.25 }, g);
+        var b = el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 2.6, fill: c }, g);
+        if (rnd() > 0.5) { b.setAttribute('class', 'tw'); b.style.animationDelay = (rnd() * 2.6).toFixed(2) + 's'; }
+      }
+      var o = 3 + i * 2;
+      for (var j = 0; j < o; j++) {
+        var yy = t[1] + 24 + rnd() * (t[2] - t[1] - 30);
+        var hh = t[3] * (yy - t[1]) / (t[2] - t[1]);
+        var xx = t[0] + (rnd() * 2 - 1) * (hh - 10);
+        var oc = rnd() > 0.5 ? '#e8414f' : '#e8a33a';
+        el('circle', { cx: xx.toFixed(1), cy: yy.toFixed(1), r: 5.5, fill: oc }, g);
+        el('circle', { cx: (xx - 1.8).toFixed(1), cy: (yy - 1.8).toFixed(1), r: 1.6, fill: '#fff', opacity: 0.7 }, g);
+      }
+    });
+    [[596, 230, 680, 174], [680, 174, 764, 230]].forEach(function (s) {
+      var len = Math.hypot(s[2] - s[0], s[3] - s[1]), n = Math.round(len / 13);
+      for (var i = 0; i <= n; i++) {
+        var x = s[0] + (s[2] - s[0]) * i / n, y = s[1] + (s[3] - s[1]) * i / n + 4;
+        var c = cols[i % cols.length];
+        el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 6, fill: c, opacity: 0.25 }, rg);
+        var b = el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 2.6, fill: c }, rg);
+        if (i % 2) { b.setAttribute('class', 'tw'); b.style.animationDelay = (i * 0.2 % 2.6).toFixed(2) + 's'; }
+      }
+    });
+  })();
+
+  /* Stars and snow */
+  (function () {
+    var c = document.getElementById('sky'), ctx = c.getContext('2d');
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var w = 0, h = 0, stars = [], flakes = [];
+    function init() {
+      var ns = Math.round(w * h / 9000), nf = Math.round(w * h / 15000) + 18;
+      stars = []; flakes = [];
+      for (var i = 0; i < ns; i++) stars.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.3 + 0.3, p: Math.random() * 6.28 });
+      for (var j = 0; j < nf; j++) flakes.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.2 + 0.8, vy: Math.random() * 0.6 + 0.25, vx: (Math.random() - 0.5) * 0.3, p: Math.random() * 6.28 });
+    }
+    function size() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth; h = window.innerHeight;
+      c.width = w * dpr; c.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      init(); draw(0);
+    }
+    function draw(t) {
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < stars.length; i++) {
+        var s = stars[i], a = 0.35 + 0.35 * Math.sin(t / 900 + s.p);
+        ctx.fillStyle = 'rgba(255,244,214,' + a.toFixed(2) + ')';
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+      }
+      ctx.fillStyle = 'rgba(255,255,255,0.8)';
+      for (var j = 0; j < flakes.length; j++) {
+        var f = flakes[j];
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+        if (!reduce) {
+          f.y += f.vy; f.x += f.vx + Math.sin(t / 1500 + f.p) * 0.25;
+          if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+          if (f.x > w + 4) f.x = -4; else if (f.x < -4) f.x = w + 4;
+        }
+      }
+    }
+    function loop(t) { draw(t); requestAnimationFrame(loop); }
+    var lastW = 0;
+    window.addEventListener('resize', function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; size(); } });
+    lastW = window.innerWidth; size();
+    if (!reduce) requestAnimationFrame(loop);
+  })();
+})();
+</script>
+
+</body></html>
